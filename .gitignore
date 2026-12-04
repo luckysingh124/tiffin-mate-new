@@ -1,0 +1,11 @@
+node_modules
+.next
+next-env.d.ts
+.DS_Store
+.env*.local
+.data
+*.tsbuildinfo
+
+# Vendor photo uploads (local disk); keep the folder
+public/uploads/*
+!public/uploads/.gitkeep

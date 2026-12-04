@@ -1,0 +1,375 @@
+@import 'tailwindcss';
+@import 'react-toastify/dist/ReactToastify.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens. See docs/DESIGN.md for the full system.
+ * Stone neutrals, an ink primary (black in light, white in dark), one marigold accent for offers,
+ * green/red only for ratings, veg marks and status.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; /* public pages are white (LAYOUT-SPEC) */
+  --surface: #ffffff;
+  --subtle: #f5f5f4;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+  --ink: #0c0a09;
+  --muted: #57534e; /* 7.3:1 on bg */
+  --faint: #a8a29e; /* placeholders and disabled text only */
+  --on-ink: #fafaf9; /* text on the ink primary */
+
+  --accent: #f5a70a; /* marigold fill; put --ink text on it (9.8:1) */
+  --accent-wash: #fef6e4;
+  --accent-text: #b45309; /* marigold as text on bg (5:1) */
+
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+  --veg: #15803d;
+  --nonveg: #b91c1c;
+  --rating: #15803d;
+  --go: #0b7a43; /* green action: ADD, Subscribe, Continue, Pay (white text 5:1) */
+  --go-hover: #096638;
+  --go-wash: #f0fdf4;
+
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0a0a09;
+  --surface: #121211;
+  --subtle: #1c1b1a;
+  --line: #292524;
+  --line-strong: #3a3633;
+  --ink: #fafaf9;
+  --muted: #a8a29e;
+  --faint: #57534e;
+  --on-ink: #0c0a09;
+
+  --accent: #f5a70a;
+  --accent-wash: #2a1f08;
+  --accent-text: #fbbf24;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --veg: #22c55e;
+  --nonveg: #ef4444;
+  --rating: #15803d;
+  --go: #0b7a43;
+  --go-hover: #138c52;
+  --go-wash: #0c2416;
+
+  --shadow-pop: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Legacy alias: headings no longer use a separate display face. */
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale, 12 to 48. */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 22px;
+  --text-md: 16px;
+  --text-md--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 26px;
+  --text-xl: 24px;
+  --text-xl--line-height: 32px;
+  --text-2xl: 32px;
+  --text-2xl--line-height: 38px;
+  --text-3xl: 40px;
+  --text-3xl--line-height: 44px;
+  --text-4xl: 48px;
+  --text-4xl--line-height: 52px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --text-6xl: 48px;
+  --text-6xl--line-height: 52px;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-veg: var(--veg);
+  --color-nonveg: var(--nonveg);
+  --color-rating: var(--rating);
+  --color-go: var(--go);
+  --color-go-hover: var(--go-hover);
+  --color-go-wash: var(--go-wash);
+
+  /* Brand green: the landing hero band, offer pills, round arrows. --go (green actions) is brand-600. Dashboards stay monochrome. */
+  --color-brand-50: #ecf8f1;
+  --color-brand-100: #d2efdf;
+  --color-brand-200: #a6dfc0;
+  --color-brand-300: #6cc79a;
+  --color-brand-400: #34a970;
+  --color-brand-500: #138c52;
+  --color-brand-600: #0b7a43; /* white text 5.4:1 */
+  --color-brand-700: #096638;
+  --color-brand-800: #08522e;
+  --color-brand-900: #063f24;
+  --color-accent-400: #f5a70a;
+  --color-accent-500: #d97706;
+
+  /* Controls: h-control-sm|md|lg (28/32/36). */
+  --spacing-control-sm: 28px;
+  --spacing-control-md: 32px;
+  --spacing-control-lg: 36px;
+
+  /* Radii: md 6 controls, lg 8 chips/inputs, xl 12 cards/dialogs, 2xl 16 food cards. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Hairlines, not shadows. shadow-pop is for floating layers only. */
+  --shadow-card: 0 0 #0000;
+  --shadow-pop: var(--shadow-pop);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --animate-shimmer: shimmer 1.2s linear infinite;
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+:root {
+  --dur-1: 120ms;
+  --dur-2: 160ms;
+  --dur-3: 200ms;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink;
+  }
+  h1, h2, h3 {
+    @apply text-balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #0c0a09;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  /* Inputs show focus with their edge only. */
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: none;
+  }
+  /* lucide: 16px with stroke 1.75 by default; size-* classes override. */
+  .lucide {
+    width: 1rem;
+    height: 1rem;
+    stroke-width: 1.75;
+    flex-shrink: 0;
+  }
+  a, button, input, select, textarea, summary {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: var(--dur-1);
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--subtle) 25%, var(--line) 50%, var(--subtle) 75%) 0 0 / 200% 100%;
+  animation: var(--animate-shimmer);
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Floating layers: popover-API menus/tooltips and native <dialog>s ---------- */
+.ui-pop {
+  margin: 0;
+  inset: auto;
+  position: fixed;
+  opacity: 0;
+  translate: 0 4px;
+  scale: 0.98;
+  transition:
+    opacity var(--dur-1) var(--ease-in),
+    translate var(--dur-1) var(--ease-in),
+    scale var(--dur-1) var(--ease-in),
+    display var(--dur-1) allow-discrete,
+    overlay var(--dur-1) allow-discrete;
+}
+.ui-pop:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition-duration: var(--dur-2);
+  transition-timing-function: var(--ease-out);
+}
+@starting-style {
+  .ui-pop:popover-open {
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.98;
+  }
+}
+
+.ui-dialog {
+  /* Dialogs opened from a right-aligned or centered cell must not inherit its alignment or wrapping. */
+  text-align: start;
+  white-space: normal;
+  opacity: 0;
+  scale: 0.98;
+  transition:
+    opacity 150ms var(--ease-in),
+    scale 150ms var(--ease-in),
+    translate 150ms var(--ease-in),
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+}
+.ui-dialog[open] {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-duration: var(--dur-3);
+  transition-timing-function: var(--ease-out);
+}
+@starting-style {
+  .ui-dialog[open] {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+.ui-dialog::backdrop {
+  background: rgb(12 10 9 / 0);
+  transition:
+    background-color var(--dur-3) var(--ease-out),
+    display var(--dur-3) allow-discrete,
+    overlay var(--dur-3) allow-discrete;
+}
+.ui-dialog[open]::backdrop {
+  background: rgb(12 10 9 / 0.4);
+}
+@starting-style {
+  .ui-dialog[open]::backdrop {
+    background: rgb(12 10 9 / 0);
+  }
+}
+/* Sheets slide instead of scaling. */
+.ui-sheet {
+  scale: 1;
+}
+.ui-sheet[data-side='bottom'] {
+  translate: 0 100%;
+}
+.ui-sheet[data-side='left'] {
+  translate: -100% 0;
+}
+.ui-sheet[data-side='right'] {
+  translate: 100% 0;
+}
+.ui-sheet[open] {
+  translate: 0 0;
+}
+@starting-style {
+  .ui-sheet[data-side='bottom'][open] {
+    translate: 0 100%;
+  }
+  .ui-sheet[data-side='left'][open] {
+    translate: -100% 0;
+  }
+  .ui-sheet[data-side='right'][open] {
+    translate: 100% 0;
+  }
+}
+/* Enter animation for rows, toasts and swapped content. */
+.ui-enter {
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    translate var(--dur-2) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* Reduced motion: everything is instant. Hover scale effects use motion-safe: so they vanish too. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}
+
+/* ---------- react-toastify, on tokens ---------- */
+:root {
+  --toastify-font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --toastify-toast-min-height: 44px;
+  --toastify-toast-bd-radius: 8px;
+  --toastify-toast-width: 360px;
+  --toastify-color-light: var(--surface);
+  --toastify-color-dark: var(--surface);
+  --toastify-text-color-light: var(--ink);
+  --toastify-text-color-dark: var(--ink);
+  --toastify-color-success: var(--success);
+  --toastify-color-error: var(--danger);
+  --toastify-color-warning: var(--warning);
+  --toastify-color-info: var(--ink);
+}
+.Toastify__toast {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  padding: 10px 12px;
+}
+.Toastify__toast-icon {
+  width: 16px;
+  margin-inline-end: 10px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
